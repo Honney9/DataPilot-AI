@@ -1,0 +1,28 @@
+# DataPilot AI — full stack.
+#   1. cp "DataPilot AI/.env.example" "DataPilot AI/.env" and set the Clerk keys (+ an LLM key if you want the assistant)
+#   2. docker compose --env-file "DataPilot AI/.env" up --build
+#      (--env-file lets the frontend build read CLERK_PUBLISHABLE_KEY)
+#   3. open http://localhost:8080
+services:
+  backend:
+    build: ./DataPilot AI
+    env_file: ./DataPilot AI/.env
+    environment:
+      CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - datapilot-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY:-}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  datapilot-data:

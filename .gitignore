@@ -84,3 +84,13 @@ htmlcov/
 # =========================
 *.swp
 *.swo
+# =========================
+# 🗄️ DATAPILOT RUNTIME DATA
+# =========================
+storage/
+*.db
+*.db-journal
+*.joblib
+
+# Bundled sample datasets
+!frontend/public/samples/*.csv
